@@ -101,6 +101,10 @@ export SSH_AUTH_SOCK="~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/age
 
 {{- if eq $profile "work" }}
 [[ -d "$HOME/.local/share/sentry-devenv/bin" ]] && export PATH="$HOME/.local/share/sentry-devenv/bin:$PATH"
+
+if (( $+commands[box] )); then
+  source ~/.config/box/shell.zsh
+fi
 {{- end }}
 
 if (( $+commands[direnv] )); then
